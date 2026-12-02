@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-2.0
+menu "Banana Pi BPI-M2C board drivers"
+	depends on ARCH_SPRD
+
+config M2C_RTL8111_POWER
+	tristate "BPI-M2C RTL8111H power sequencing"
+	help
+	  Powers the on-board RTL8111H (PCIe1) following the datasheet timing
+	  (LAN_PWR_EN off 200 ms, on, wait 150 ms) before the PCIe link is
+	  brought up. Module: m2c_rtl8111_power.
+
+config M2C_SPRD_WLAN_COMBO
+	tristate "Unisoc WCN Wi-Fi (SC2355, sprd_wlan_combo)"
+	depends on CFG80211
+	help
+	  Unisoc connectivity Wi-Fi driver from SDK W26.07.2
+	  (connectivity/wcn/wlan/wlan_combo) with the BPI-M2C changes: TX
+	  thread idle wait and no SAE advertisement by default (m2c_sae=N).
+
+config M2C_NPU_IMG_VHA
+	tristate "IMG NNA (VHA) NPU driver (npu_img_vha)"
+	help
+	  Imagination NNA driver for the UIS7885 NPU; user space is the
+	  m2c-unisoc-npu package.
+
+config M2C_SPRD_VDSP
+	tristate "Unisoc VDSP driver (sprd_vdsp, experimental)"
+
+config M2C_SPRD_CAMERA
+	tristate "Unisoc camera drivers (sprd_camera, sprd_sensor, sprd_cpp, ...)"
+	help
+	  The five camera kernel modules used by the m2c-camera user space
+	  (ISP 2.6, CPP lite r6p0, CSI receiver r3p1v2, qogirn6pro).
+
+source "drivers/gpu/arm/midgard/Kconfig"
+
+endmenu

@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Unisoc NT35696 Truly LCD config DTS file
+ *
+ * Copyright (C) 2021, Unisoc Inc.
+ */
+/ {fragment {
+	target-path = "/";
+	__overlay__ {
+		lcds {
+			lcd_lt8912b_mipi_hdmi_1080p: lcd_lt8912b_mipi_hdmi_1080p {
+				sprd,dsi-work-mode = <3>; /* video no-burst event mode */
+				sprd,dsi-lane-number = <4>;
+				sprd,dsi-color-format = "rgb888";
+
+				sprd,phy-bit-clock = <891000>; /* kbps 1105920 921600 1200000*/
+				sprd,phy-escape-clock = <20000>; /* kHz */
+				sprd,dpi-clk-div = <6>;
+				sprd,video-lp-cmd-enable = <0>;
+				sprd,hporch-lp-disable = <1>;
+
+				sprd,width-mm = <121>;
+				sprd,height-mm = <68>;
+
+				sprd,esd-check-enable = <0>;
+				sprd,esd-check-mode = <1>;
+				sprd,esd-check-period = <1000>;
+				/* sprd,esd-check-regs = <0x0A>; */
+				/* sprd,esd-return-code = <0x9C>; */
+
+				sprd,reset-on-sequence = <1 5>, <0 5>, <1 5>, <0 5>, <1 20>;
+				sprd,reset-off-sequence = <0 20>;
+
+				sprd,initial-command = [
+					];
+				sprd,sleep-in-command =  [
+					];
+				sprd,sleep-out-command = [
+					];
+
+				display-timings {
+					native-mode = <&lcd_lt8912b_hdmi_1080p_timing0>;
+
+					lcd_lt8912b_hdmi_1080p_timing0: timing0 {
+						//clock-frequency = <153600000>;
+						clock-frequency = <148500000>;
+						hactive = <1920>;
+						vactive = <1080>;
+						hback-porch = <148>;
+						hfront-porch = <88>;
+						vback-porch = <36>;
+						vfront-porch = <4>;
+						hsync-len = <44>;
+						vsync-len = <5>;
+					};
+				};
+			};
+		};
+	};
+};};

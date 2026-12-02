@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Network device configuration
+#
+
+menu "Unisoc Net Devices"
+
+source "drivers/net/sprd/seth/Kconfig"
+source "drivers/net/sprd/sipa_sys/Kconfig"
+source "drivers/net/sprd/sipa_v3/Kconfig"
+source "drivers/net/sprd/sipa_delegate/Kconfig"
+source "drivers/net/sprd/nat46/Kconfig"
+source "drivers/net/sprd/ursp/Kconfig"
+
+endmenu
+

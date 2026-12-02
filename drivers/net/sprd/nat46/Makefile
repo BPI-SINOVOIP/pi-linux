@@ -1,0 +1,1 @@
+obj-$(CONFIG_NAT46_CORE) += nat46-netdev.o nat46-module.o nat46-core.o nat46-glue.o

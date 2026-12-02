@@ -1,0 +1,1 @@
+obj-$(CONFIG_M2C_RTL8111_POWER) += m2c_rtl8111_power.o

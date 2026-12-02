@@ -1,0 +1,8 @@
+config UNISOC_CACHEDUMP
+	tristate "Enable UNISOC cachedump handler"
+        depends on SPRD_SYSDUMP && SPRD_DEBUG
+	help
+	  This option enables unisoc cachedump
+	  which prepare debug info (common regs) and flush cache
+	  for each cpu core. Otherwise, we also save cache of current task when panic.
+	  After system reboot to bootloader, we dump all memory to T-card or pc tools.

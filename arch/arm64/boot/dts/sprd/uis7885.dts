@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Unisoc Qogirn6pro platform DTS file
+ *
+ * Copyright (C) 2020, Unisoc Inc.
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "uis7885.dtsi"
+#include "uis7885-mach.dtsi"
+#include "ump9621.dtsi"
+#include "ump9622.dtsi"
+#include "uis7885-modem.dtsi"
+
+/ {
+	model = "Spreadtrum UIS7885 SoC";
+
+	compatible = "sprd,uis7885";
+
+	sprd,sc-id = "uis7885 1000 1000";
+};

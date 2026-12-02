@@ -1,0 +1,11 @@
+menu "NAT46 modules"
+
+config NAT46_CORE
+	bool "NAT46 module"
+	depends on ARCH_SPRD && NF_CONNTRACK
+	default n
+	help
+		Choosing this option will include conntrack support in the image.
+		This will enable the nat46 func in kernel.
+
+endmenu
